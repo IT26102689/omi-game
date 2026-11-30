@@ -1,0 +1,15 @@
+/* player.c : player actions */
+#include <stdio.h>
+#include "player.h"
+
+/* TODO (Day 3.1) getValidMoves: fill valid[] with indexes of playable cards,
+   return how many. ledSuit = -1 means the player is leading. */
+int getValidMoves(Card hand[], int count, int ledSuit, int valid[])
+{
+    return 0;
+}
+
+/* TODO (Day 3.4) removeCardFromHand: remove hand[index], keep order, count-- */
+void removeCardFromHand(Card hand[], int *count, int index)
+{
+}
