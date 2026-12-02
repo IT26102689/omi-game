@@ -1,0 +1,14 @@
+.idea/
+cmake-build-debug/
+CMakeLists.txt
+omi
+*.o
+tests/t1
+tests/t2
+tests/t3
+tests/t4
+tests/err*.txt
+core
+core.*
+test_partner.txt
+
