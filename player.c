@@ -13,3 +13,17 @@ int getValidMoves(Card hand[], int count, int ledSuit, int valid[])
 void removeCardFromHand(Card hand[], int *count, int index)
 {
 }
+
+void displayHand(Card hand[], int count)
+{
+    printf("Your cards:\n");
+
+    for (int i = 0; i < count; i++)
+    {
+        printf("%d) ", i + 1);
+        printCard(hand[i]);
+        printf("  ");
+    }
+
+    printf("\n");
+}
