@@ -50,7 +50,11 @@ int loadPartnerCards(char *fileName, Card hand[], int max)
 		{
 			break;
 		}
-		
+		if (hand[n].suit < 0 || hand[n].suit >= NUM_SUITS || hand[n].rank < 0 || hand[n].rank >= NUM_RANKS)
+		{
+			break;
+		}
+
 		n++;
 	}
 		
