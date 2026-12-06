@@ -14,4 +14,8 @@ void updateScores(int score[], int trickWins[], int trumpTeam, int *specialDeal)
 
 int playTrick(Card hands[NUM_PLAYERS][HAND_SIZE], int handCount[], int leader, int trump);
 
+int playDeal(int score[], int *specialDeal, int selector);
+
+void playMatch(void);
+
 #endif

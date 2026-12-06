@@ -12,3 +12,19 @@ core
 core.*
 test_partner.txt
 
+# Vim temporary files
+*.swp
+*.swo
+
+# Compiled test files
+/tests/t1
+/tests/t2
+/tests/t3
+/tests/t4
+/tests/err*.txt
+
+# Generated game files
+/game_log.txt
+/partner_cards.txt
+/test_partner.txt
+

@@ -2,6 +2,9 @@
 #include <stdio.h>
 #include "game.h"
 #include "player.h"
+#include <stdlib.h>
+#include "filehandler.h"
+#include "logger.h"
 
 /* TODO (Day 2.2) dealCards: give 'cardsEach' cards to every player.
    deckPos must move forward; handCount[] must grow. */
@@ -77,6 +80,39 @@ return winner;
    trickWins[] = tricks won this deal. Handle draw / special deal / +1 / +2. */
 void updateScores(int score[], int trickWins[], int trumpTeam, int *specialDeal)
 {
+
+	if (trickWins[0] == trickWins[1])
+{
+    *specialDeal = 1;
+    return;
+}
+
+int winner;
+
+if (trickWins[0] > trickWins[1])
+{
+    winner = 0;
+}
+else
+{
+    winner = 1;
+}
+
+if (*specialDeal == 1)
+{
+    score[winner] += 2;
+}
+else if (winner == trumpTeam)
+{
+    score[winner] += 1;
+}
+else
+{
+    score[winner] += 2;
+}
+
+*specialDeal = 0;
+	
 }
 
 int playTrick(Card hands[NUM_PLAYERS][HAND_SIZE],
@@ -98,8 +134,14 @@ int playTrick(Card hands[NUM_PLAYERS][HAND_SIZE],
         }
         else if (player == 2)
         {
-            index = partnerStrategy(hands[player],
-                        handCount[player], ledSuit, trump);
+		int loaded = loadPartnerCards("partner_cards.txt",hands[player], HAND_SIZE);
+		if (loaded != handCount[player])
+		{
+			printf("Error loading partner cards.\n");
+			return -1;
+		}
+		
+		index = partnerStrategy(hands[player],handCount[player], ledSuit, trump);
         }
         else
         {
@@ -121,8 +163,19 @@ int playTrick(Card hands[NUM_PLAYERS][HAND_SIZE],
         printCard(trick[i]);
         printf("\n");
 
+	logCardPlay(player, trick[i]);
+
         removeCardFromHand(hands[player],
                            &handCount[player], index);
+
+	if (player == 2)
+	{
+		if (!savePartnerCards("partner_cards.txt",hands[player],handCount[player], "w"))
+		{
+			printf("Error updating partner cards.\n");
+			return -1;
+		}
+	}
     }
 
     int winnerIndex = determineTrickWinner(trick, trump);
@@ -130,6 +183,134 @@ int playTrick(Card hands[NUM_PLAYERS][HAND_SIZE],
     int winner = (leader + winnerIndex) % NUM_PLAYERS;
 
     printf("Player %d wins the trick!\n", winner + 1);
+   
+    logTrickWinner(winner);
 
     return winner;
+}
+
+int playDeal(int score[], int *specialDeal, int selector)
+{
+    Card deck[DECK_SIZE];
+    Card hands[NUM_PLAYERS][HAND_SIZE];
+
+    int handCount[NUM_PLAYERS] = {0};
+    int deckPos = 0;
+    int teamTricks[2] = {0};
+    int trump;
+
+    const char *suitNames[] = {
+        "Clubs", "Diamonds", "Hearts", "Spades"
+    };
+
+    createDeck(deck);
+    shuffleDeck(deck, DECK_SIZE);
+
+    dealCards(deck, &deckPos, hands, handCount, 4);
+
+    if (!savePartnerCards("partner_cards.txt",hands[2], 4, "w"))
+    {
+	    printf("Error saving partner cards.\n");
+	    return 0;
+    }
+
+    printf("Trump selector: Player %d\n", selector + 1);
+
+    if (selector == 0)
+    {
+        displayHand(hands[0], handCount[0]);
+        trump = humanSelectTrump();
+    }
+    else
+    {
+        trump = computerSelectTrump(hands[selector],
+                                   handCount[selector]);
+    }
+
+    if (trump == -1)
+        return 0;
+
+    printf("Selected trump: %s\n", suitNames[trump]);
+
+    logTrump(selector, trump);
+
+    dealCards(deck, &deckPos, hands, handCount, 4);
+
+    int leader = selector;
+
+    if (!savePartnerCards("partner_cards.txt",&hands[2][4], 4, "a"))
+    {
+	    printf("Error appending partner cards.\n");
+	    return 0;
+    }
+
+    for (int t = 0; t < HAND_SIZE; t++)
+    {
+        printf("\n===== Trick %d =====\n", t + 1);
+
+        int winner = playTrick(hands, handCount,
+                               leader, trump);
+
+        if (winner == -1)
+            return 0;
+
+        teamTricks[winner % 2]++;
+        leader = winner;
+
+        printf("Team 1 tricks: %d\n", teamTricks[0]);
+        printf("Team 2 tricks: %d\n", teamTricks[1]);
+    }
+
+    printf("\nDeal completed!\n");
+    printf("Team 1: %d tricks\n", teamTricks[0]);
+    printf("Team 2: %d tricks\n", teamTricks[1]);
+
+    updateScores(score, teamTricks,
+                 selector % 2, specialDeal);
+
+    logDealResult(teamTricks);
+
+    return 1;
+}
+
+void playMatch(void)
+{
+    int score[2] = {0};
+    int specialDeal = 0;
+    int selector = 0;
+    int dealNumber = 1;
+
+    while (score[0] < WIN_SCORE &&
+           score[1] < WIN_SCORE)
+    {
+        printf("\n===== Deal %d =====\n", dealNumber);
+
+        if (specialDeal == 1)
+            printf("Special deal!\n");
+
+        if (playDeal(score, &specialDeal, selector) == 0)
+            return;
+
+        printf("\n===== MATCH SCORE =====\n");
+        printf("Team 1: %d points\n", score[0]);
+        printf("Team 2: %d points\n", score[1]);
+
+	logScores(score);
+
+        selector = (selector + 1) % NUM_PLAYERS;
+        dealNumber++;
+    }
+
+    if (score[0] >= WIN_SCORE)
+    {
+	    printf("\nTeam 1 wins the match!\n");
+	    logFinalResult(0);
+    }
+    else
+    {
+	    printf("\nTeam 2 wins the match!\n");
+	    logFinalResult(1);
+    }
+
+
 }
