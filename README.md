@@ -44,3 +44,30 @@ winner. The first team to reach 10 points wins the match.
 
 ## Generated files
 partner_cards.txt, game_log.txt
+
+- partner_cards.txt: Stores the computer partner's remaining cards.
+- game_log.txt: Records game activities and results.
+
+## Main Menu
+1. New Game
+2. Instructions
+3. View Game Log
+4. Exit
+
+## Testing
+Run the automated tests using:
+
+    bash run_tests.sh
+
+Test results:
+- Day 1: Passed
+- Day 2: Passed
+- Day 3: Passed
+- Day 4: Passed
+
+## Additional Implementation Details
+- Trump selection rotates between Players 1, 2, 3 and 4.
+- Card suits are represented using integers 0 to 3.
+- Card ranks are represented using integers 0 to 7.
+- The match ends when a team reaches or exceeds 10 points.
+- Game logs are stored in append mode.
