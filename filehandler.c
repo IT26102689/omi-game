@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "filehandler.h"
 
-/* TODO (Day 4.4) savePartnerCards: write 'count' cards using fopen(fileName, mode).
+/*savePartnerCards: write 'count' cards using fopen(fileName, mode).
    mode is "w" (overwrite) or "a" (append). Return 1 on success, 0 if fopen fails. */
 int savePartnerCards(char *fileName, Card hand[], int count, char *mode)
 {
@@ -32,7 +32,11 @@ int savePartnerCards(char *fileName, Card hand[], int count, char *mode)
 	return 1;
 }
 
-/* TODO (Day 4.4) loadPartnerCards: read up to max cards, return how many. */
+
+
+
+
+/*loadPartnerCards: read up to max cards, return how many. */
 int loadPartnerCards(char *fileName, Card hand[], int max)
 {
 	FILE *fp = fopen(fileName, "r");

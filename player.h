@@ -6,7 +6,7 @@
 int  getValidMoves(Card hand[], int count, int ledSuit, int valid[]);
 void removeCardFromHand(Card hand[], int *count, int index);
 
-/* TODO (Day 1.4 / 3.2 / 4.5): add prototypes for displayHand, getHumanMove,
+/*prototypes for displayHand, getHumanMove,
    opponentStrategy, partnerStrategy ... */
 
 void displayHand(Card hand[], int count);

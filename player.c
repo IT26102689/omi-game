@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "player.h"
 
-/* TODO (Day 3.1) getValidMoves: fill valid[] with indexes of playable cards,
+/*getValidMoves: fill valid[] with indexes of playable cards,
    return how many. ledSuit = -1 means the player is leading. */
 int getValidMoves(Card hand[], int count, int ledSuit, int valid[])
 {
@@ -30,7 +30,9 @@ int getValidMoves(Card hand[], int count, int ledSuit, int valid[])
     return n;
 }
 
-/* TODO (Day 3.4) removeCardFromHand: remove hand[index], keep order, count-- */
+
+
+/*removeCardFromHand: remove hand[index], keep order, count-- */
 void removeCardFromHand(Card hand[], int *count, int index)
 {
 
@@ -41,6 +43,8 @@ void removeCardFromHand(Card hand[], int *count, int index)
 
     (*count)--;
 }
+
+
 
 void displayHand(Card hand[], int count)
 {
@@ -56,6 +60,8 @@ void displayHand(Card hand[], int count)
     printf("\n");
 
 }
+
+
 
 int humanSelectTrump(void)
 {
@@ -88,6 +94,8 @@ int humanSelectTrump(void)
         printf("Invalid choice. Try again.\n");
     }
 }
+
+
 
 int getHumanMove(Card hand[], int count, int ledSuit)
 {
@@ -141,8 +149,7 @@ int getHumanMove(Card hand[], int count, int ledSuit)
 
 
 
-int opponentStrategy(Card hand[], int count,
-                     int ledSuit, int trump)
+int opponentStrategy(Card hand[], int count, int ledSuit, int trump)
 {
     int valid[HAND_SIZE];
     int n = getValidMoves(hand, count, ledSuit, valid);
@@ -156,13 +163,11 @@ int opponentStrategy(Card hand[], int count,
     {
         int current = valid[i];
 
-        if (hand[current].suit == trump &&
-            hand[best].suit != trump)
+        if (hand[current].suit == trump && hand[best].suit != trump)
         {
             best = current;
         }
-        else if (hand[current].suit == hand[best].suit &&
-                 hand[current].rank > hand[best].rank)
+        else if (hand[current].suit == hand[best].suit && hand[current].rank > hand[best].rank)
         {
             best = current;
         }
@@ -175,8 +180,7 @@ int opponentStrategy(Card hand[], int count,
 
 
 
-int partnerStrategy(Card hand[], int count,
-                    int ledSuit, int trump)
+int partnerStrategy(Card hand[], int count, int ledSuit, int trump)
 {
     int valid[HAND_SIZE];
     int n = getValidMoves(hand, count, ledSuit, valid);
@@ -190,13 +194,11 @@ int partnerStrategy(Card hand[], int count,
     {
         int current = valid[i];
 
-        if (hand[current].suit != trump &&
-            hand[best].suit == trump)
+        if (hand[current].suit != trump && hand[best].suit == trump)
         {
             best = current;
         }
-        else if (hand[current].suit == hand[best].suit &&
-                 hand[current].rank < hand[best].rank)
+        else if (hand[current].suit == hand[best].suit && hand[current].rank < hand[best].rank)
         {
             best = current;
         }
