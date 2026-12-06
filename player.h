@@ -11,4 +11,7 @@ void removeCardFromHand(Card hand[], int *count, int index);
 
 void displayHand(Card hand[], int count);
 
+
+int humanSelectTrump(void);
+
 #endif

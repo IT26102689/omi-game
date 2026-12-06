@@ -7,12 +7,44 @@
 void dealCards(Card deck[], int *deckPos, Card hands[NUM_PLAYERS][HAND_SIZE],
                int handCount[], int cardsEach)
 {
+	 int player, k;
+
+    for (player = 0; player < NUM_PLAYERS; player++)
+    {
+        for (k = 0; k < cardsEach; k++)
+        {
+            hands[player][handCount[player]] = deck[*deckPos];
+
+            handCount[player]++;
+            (*deckPos)++;
+        }
+    }
 }
 
 /* TODO (Day 2.3) computerSelectTrump: suit that appears most in hand. */
 int computerSelectTrump(Card hand[], int count)
 {
-    return 0;
+	int suitCount[NUM_SUITS] = {0};
+	int bestSuit = 0;
+
+	for (int i = 0; i < count; i++)
+	{
+	       	suitCount[hand[i].suit]++;
+	}
+
+	for (int i = 1; i < NUM_SUITS; i++)
+	{
+		if (suitCount[i] > suitCount[bestSuit])
+	       	{
+		       	bestSuit = i;
+	       	}
+	}
+
+	return bestSuit;
+
+
+
+
 }
 
 /* TODO (Day 3.3) determineTrickWinner: position (0-3) of the winning card. */

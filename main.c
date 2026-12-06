@@ -16,13 +16,25 @@ int main(int argc, char *argv[])
 
 	Card deck[DECK_SIZE];
 
+	Card hands[NUM_PLAYERS][HAND_SIZE];
+	int handCount[NUM_PLAYERS] = {0};
+	int deckPos = 0;
+
 	srand(time(NULL));
 
 	createDeck(deck);
 
 	shuffleDeck(deck, DECK_SIZE);
 
-	displayHand(deck, HAND_SIZE);
+	//displayHand(deck, HAND_SIZE);
+	dealCards(deck, &deckPos, hands, handCount, 4);
+	displayHand(hands[0], handCount[0]);
+	int trump = humanSelectTrump();
+	if (trump == -1)
+	       	return 0;
+	printf("Selected trump: %d\n", trump);
+	dealCards(deck, &deckPos, hands, handCount, 4);
+	displayHand(hands[0], handCount[0]);
 
 
 	/*for (int i=0; i<DECK_SIZE; i++)

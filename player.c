@@ -27,3 +27,35 @@ void displayHand(Card hand[], int count)
 
     printf("\n");
 }
+
+int humanSelectTrump(void)
+{
+    int choice;
+    int ch;
+
+    while (1)
+    {
+        printf("\nSelect Trump Suit:\n");
+        printf("1. Clubs\n");
+        printf("2. Diamonds\n");
+        printf("3. Hearts\n");
+        printf("4. Spades\n");
+        printf("Enter choice: ");
+
+        int result = scanf("%d", &choice);
+
+        if (result == EOF)
+            return -1;
+
+        while ((ch = getchar()) != '\n' && ch != EOF)
+        {
+        }
+
+        if (result == 1 && choice >= 1 && choice <= 4)
+        {
+            return choice - 1;
+        }
+
+        printf("Invalid choice. Try again.\n");
+    }
+}
