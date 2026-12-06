@@ -14,4 +14,10 @@ void displayHand(Card hand[], int count);
 
 int humanSelectTrump(void);
 
+int getHumanMove(Card hand[], int count, int ledSuit);
+
+int opponentStrategy(Card hand[], int count, int ledSuit, int trump);
+
+int partnerStrategy(Card hand[], int count, int ledSuit, int trump);
+
 #endif

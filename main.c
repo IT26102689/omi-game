@@ -36,6 +36,31 @@ int main(int argc, char *argv[])
 	dealCards(deck, &deckPos, hands, handCount, 4);
 	displayHand(hands[0], handCount[0]);
 
+	int leader = 0;
+	int teamTricks[2] = {0};
+	
+	for (int t = 0; t < HAND_SIZE; t++)
+	{
+	       	printf("\n===== Trick %d =====\n", t + 1);
+	       
+		int winner = playTrick(hands, handCount,leader, trump);
+		
+		if (winner == -1)
+			return 0;
+		
+		teamTricks[winner % 2]++;
+		
+		leader = winner;
+
+		
+		printf("Team 1 tricks: %d\n", teamTricks[0]);
+		printf("Team 2 tricks: %d\n", teamTricks[1]);
+	}
+	
+	printf("\nDeal completed!\n");
+	printf("Team 1: %d tricks\n", teamTricks[0]);
+	printf("Team 2: %d tricks\n", teamTricks[1]);
+
 
 	/*for (int i=0; i<DECK_SIZE; i++)
 	{

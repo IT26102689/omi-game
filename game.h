@@ -12,4 +12,6 @@ void updateScores(int score[], int trickWins[], int trumpTeam, int *specialDeal)
 /* TODO (Day 2-4): add your own prototypes here:
    humanSelectTrump, playTrick, playDeal, playMatch ... */
 
+int playTrick(Card hands[NUM_PLAYERS][HAND_SIZE], int handCount[], int leader, int trump);
+
 #endif
